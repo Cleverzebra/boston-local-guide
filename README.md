@@ -37,7 +37,7 @@ so they are current on every open.
 | Work Spots | Cafes, libraries, and day desks for working away from home |
 | By Neighborhood | The short list for Charlestown, Somerville, Everett and Malden, Lynn and Nahant, Dedham and Needham, Lexington and Arlington |
 | Christmas | The three anchors (Nutcracker, Revels, Holiday Pops), strolls, lights and rinks, gingerbread teas and hotel bars, Christmas day trips, and what to do when guests are in town |
-| Audrey, Macie & Ben | The December 2026 visit: a week-by-week plan through Jan 3, clothes shopping for Macie (8), the best Boston activities for an 8-year-old, and holiday closed days |
+| Audrey, Macie & Ben | The December 2026 visit: a week-by-week plan for Dec 3-19, BPL and Boston Family Days ticket savings, the late-January return, clothes shopping for Macie (8), the best Boston activities for an 8-year-old |
 | Calendar | Day-by-day, month by month, July 2026 to June 2027; the home month cards click straight through |
 
 ## Notes on the research
