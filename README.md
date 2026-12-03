@@ -14,7 +14,7 @@ refreshed.
 
 ## How it works
 
-One page, seventeen tabs across the top, with filters (price, dog-friendly,
+One page, eighteen tabs across the top, with filters (price, dog-friendly,
 date-worthy) that work across every guide. Pick a tab or filter and the cards
 below update in place. "Decide for Me" and "This Week" read the device's date,
 so they are current on every open.
@@ -37,6 +37,7 @@ so they are current on every open.
 | Work Spots | Cafes, libraries, and day desks for working away from home |
 | By Neighborhood | The short list for Charlestown, Somerville, Everett and Malden, Lynn and Nahant, Dedham and Needham, Lexington and Arlington |
 | Christmas | The three anchors (Nutcracker, Revels, Holiday Pops), strolls, lights and rinks, gingerbread teas and hotel bars, Christmas day trips, and what to do when guests are in town |
+| Audrey, Macie & Ben | The December 2026 visit: a week-by-week plan through Jan 3, clothes shopping for Macie (8), the best Boston activities for an 8-year-old, and holiday closed days |
 | Calendar | Day-by-day, month by month, July 2026 to June 2027; the home month cards click straight through |
 
 ## Notes on the research
