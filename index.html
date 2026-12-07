@@ -6,6 +6,9 @@
   3. No exclamation marks except inside proper names (HONK!, Blink!, Stump!).
   4. A new guide tab needs: a nav link, a chooser card, a guidesec block with the tab's id, and that id in the guides array near the bottom.
   5. Dated rows carry the weekday ("Sat Oct 10"), the price with a dollar sign, and a source link.
+  6. The page puts what is current first by itself, from the viewer's date: table rows whose FIRST cell holds a date
+     ("Fri Dec 11", "Dec 4-6") fold away once past; a one-off card takes data-until="YYYY-MM-DD"; a seasonal section
+     takes data-months="5-9" and drops to the end of its guide out of season; seasonal tabs are listed in TABSEASON.
   Canonical copy: github.com/Cleverzebra/boston-local-guide (main). Full audit: 2026-09-04.
 -->
 <html lang="en">
@@ -302,6 +305,35 @@ ul.clean li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .card.now-day h4::after { content:" · today"; color:var(--coral); font-weight:700; font-size:.82rem; }
 .nowtag { display:inline-block; background:var(--coral); color:#fff; border-radius:999px; padding:1px 9px; font-size:.68rem; font-weight:700; vertical-align:middle; margin-left:4px; }
 
+/* ---------- Current first: past rows fold away, the current month/season leads (dates from the viewer's device) ---------- */
+table:not(.showpast) tr.pastrow { display:none; }
+tr.pastrow td { opacity:.55; }
+tr.pasttoggle td { padding:8px 14px; background:var(--sand); }
+.pastbtn { font:inherit; font-size:.85rem; font-weight:600; color:var(--teal); background:none; border:1px dashed var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; }
+.pastbtn:hover { border-color:var(--teal); }
+tr.nowrow td { background:color-mix(in srgb, var(--coral) 10%, transparent); }
+.pastmonth > h2, .pastmonth > .kicker { opacity:.6; }
+.pastmonth > h2::after { content:" · past"; font-family:var(--sans); font-size:.8rem; color:var(--ink-soft); }
+.nowmonth > h2::after { content:" · this month"; font-family:var(--sans); font-size:.8rem; color:var(--coral); font-weight:700; }
+.callout.pasthead { margin-top:30px; }
+.toc a.pastlink { opacity:.6; }
+.toc a.nowlink { border-color:var(--coral); }
+.card.nowseason, .mcard.nowseason { border-color: var(--coral); box-shadow: 0 0 0 2px color-mix(in srgb, var(--coral) 35%, transparent), var(--shadow); }
+.card.nowseason h4::after, h3.nowseason::after { content:" · now"; font-family:var(--sans); font-size:.8rem; color:var(--coral); font-weight:700; }
+.mcard.nowseason h4::after { content:"← this season"; font-family:var(--sans); font-size:.64rem; font-weight:700; color:var(--coral); margin-left:8px; letter-spacing:.06em; }
+.offnote { display:inline-block; font-size:.8rem; font-weight:600; color:var(--ink-soft); background:var(--sand-2); border:1px solid var(--line); border-radius:999px; padding:2px 10px; margin:0 0 8px; }
+section.offseason > h2 { opacity:.75; }
+.card.pastcard { opacity:.6; }
+.pasttag { display:inline-block; background:var(--sand-2); color:var(--ink-soft); border:1px solid var(--line); border-radius:999px; padding:1px 8px; font-size:.68rem; font-weight:700; vertical-align:middle; margin-left:6px; font-family:var(--sans); }
+.pick.inseason { border-color:var(--coral); box-shadow: 0 0 0 2px color-mix(in srgb, var(--coral) 30%, transparent), var(--shadow); }
+.pick.offseason { opacity:.6; }
+.navlinks a.offseason { opacity:.65; }
+.rightnow ul { list-style:none; padding:0; margin:0 0 12px; display:grid; gap:6px; }
+.rightnow li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px; }
+.rnwhen { display:inline-block; min-width:96px; font-weight:700; color:var(--coral); font-size:.85rem; }
+.rnchips { display:flex; flex-wrap:wrap; gap:8px; }
+.rnchips a { background:var(--teal-soft); color:var(--teal); border-radius:999px; padding:4px 12px; font-weight:600; font-size:.88rem; }
+
 /* ===== Decide-for-me picker ===== */
 .pickq { margin: 0 0 16px; }
 .pickq h4 { margin: 0 0 8px; font-family: var(--sans); font-size: .82rem; letter-spacing:.06em;
@@ -409,6 +441,11 @@ html{scroll-padding-top:118px;}
  </div>
  <div class="wave"></div>
 </section>
+ <section class="section rightnow" id="home-now">
+  <p class="kicker">Right now</p>
+  <h2>📌 Coming up in the next 7 days</h2>
+  <div id="rightnow"><p class="small">Everything dated is in <a href="#now">This Week</a>.</p></div>
+ </section>
  <p class="kicker">Start here</p>
  <h2 class="guidetitle" style="font-size:1.7rem;margin:2px 0 4px;">Choose a guide</h2>
  <p class="homeintro">Tap any guide to open it. Inside, the filter bar up top narrows to what&rsquo;s <b>free</b>, <b>cheap</b>, <b>weekday-friendly</b>, <b>car-free</b>, <b>🐕 dog-OK</b>, or <b>💕 date-worthy</b>.</p>
@@ -865,7 +902,7 @@ html{scroll-padding-top:118px;}
  <hr class="divider">
 
  <!-- ============ WATER ============ -->
- <section class="section" id="out-water">
+ <section class="section" id="out-water" data-months="5-9">
   <p class="kicker">Get on (or in) the water</p>
   <h2><span class="ic">🛶</span> Paddling &amp; swimming ponds</h2>
   <p class="lede">Beaches have their <a href="#bea">own guide</a> - this is freshwater: kettle ponds, rentals, and DIY launches.</p>
@@ -3372,7 +3409,7 @@ html{scroll-padding-top:118px;}
  </div>
 
  <!-- FAIRS -->
- <section class="section" id="evt-fairs">
+ <section class="section" id="evt-fairs" data-months="8-10">
   <p class="kicker">Late summer through fall</p>
   <h2><span class="ic">🎡</span> Massachusetts state &amp; county fairs (2026)</h2>
   <p class="lede">Agricultural exhibits, 4-H, livestock, midways, demolition derbies, fair food, and craft/vendor halls. Admission is cheaper bought in advance online, and usually free for young kids.</p>
@@ -5019,7 +5056,7 @@ html{scroll-padding-top:118px;}
         <div class="meta"><span class="tag cheap">$ dated tickets</span><span class="tag season">👧</span></div>
         <p class="small"><a href="https://www.zoonewengland.org/engage/zoolights">zoonewengland.org</a></p>
       </div>
-      <div class="card">
+      <div class="card" data-until="2026-12-05">
         <div class="where">📍 Rockport · ~55 min</div>
         <h4>⭐ Santa arrives by lobster boat</h4>
         <p><b>Sat Dec 5</b> (V): Santa lands at T-Wharf at 1pm, photos 1:15–3:30, Dock Square tree lighting at 4pm. Kids&rsquo; seagull scavenger hunt in the shops. Fri Dec 4 is late-night shopping 4–9.</p>
@@ -5353,18 +5390,41 @@ html{scroll-padding-top:118px;}
     <h2 class="guidetitle">Audrey, Macie &amp; Ben: the next few weeks</h2>
   </div>
   <div class="toc">
+    <a href="#vis-days"><span class="ic">📅</span> Dec 8&ndash;17, Day by Day</a>
     <a href="#vis-plan"><span class="ic">🗓️</span> Week by Week</a>
     <a href="#vis-shop"><span class="ic">👕</span> Clothes for Macie</a>
     <a href="#vis-kids"><span class="ic">🧒</span> Best for Age 8</a>
     <a href="#vis-sights"><span class="ic">🏙️</span> Classic Boston, Holiday Edition</a>
+    <a href="#vis-charlestown"><span class="ic">⚓</span> Charlestown History</a>
     <a href="#vis-tix"><span class="ic">🎟️</span> Free &amp; Cheap Tickets</a>
     <a href="#vis-jan"><span class="ic">❄️</span> Back in Late January</a>
   </div>
 
   <div class="callout tip">
-    <strong>How this tab works:</strong> they are here from <b>Thu Dec 3 to about Sat Dec 19</b>, then back at the <b>end of January</b>. The plan below covers December; the January return has <a href="#vis-jan">its own section</a>. Before buying any ticket, check <a href="#vis-tix">Free &amp; Cheap Tickets</a>: a BPL card or Gwyn&rsquo;s Boston Family Days pass covers most of the big museums. Everything marked 👧 works for Macie at 8; the rest is for Audrey, Ben and the grown-ups. The full December list (60+ lightings, light shows, Santa, trains) stays in the <a href="#xmas"><b>Christmas ✨</b></a> guide. The classic sights, holiday tours and extra shows for the rest of the visit are in <a href="#vis-sights">Classic Boston, Holiday Edition</a>.
+    <strong>How this tab works:</strong> they are here from <b>Thu Dec 3 to about Sat Dec 19</b>, then back at the <b>end of January</b>. The plan below covers December; the January return has <a href="#vis-jan">its own section</a>. Before buying any ticket, check <a href="#vis-tix">Free &amp; Cheap Tickets</a>: a BPL card or Gwyn&rsquo;s Boston Family Days pass covers most of the big museums. Everything marked 👧 works for Macie at 8; the rest is for Audrey, Ben and the grown-ups. The full December list (60+ lightings, light shows, Santa, trains) stays in the <a href="#xmas"><b>Christmas ✨</b></a> guide. The classic sights, holiday tours and extra shows for the rest of the visit are in <a href="#vis-sights">Classic Boston, Holiday Edition</a>; the specific days (Dec 8, 11 and 14&ndash;17) are planned in <a href="#vis-days">Day by Day</a>, and the history day is <a href="#vis-charlestown">Charlestown History</a>.
     <br><span class="small">Key: <b>V</b> = confirmed on the organizer&rsquo;s own page · ⚠️ = listing or last year&rsquo;s pattern, reconfirm. <i>Added Thu Dec 3, 2026.</i></span>
   </div>
+
+  <!-- ============ DAYS ============ -->
+  <section class="section" id="vis-days">
+    <p class="kicker">The days you asked about, checked for what is open</p>
+    <h2><span class="ic">📅</span> Day and evening picks: Dec 8&ndash;17</h2>
+    <p class="lede">For Tue Dec 8, Fri Dec 11, Monday night Dec 14, and Tue&ndash;Thu Dec 15&ndash;17: one ⭐ pick for the day and one for the evening, with backups. Tuesdays are the tricky day, because the MFA, the Gardner, the Children&rsquo;s Museum, Faneuil Hall&rsquo;s Great Hall, the USS Constitution and the Bunker Hill Monument are all closed. Sunset is about 4:12pm.</p>
+    <div class="callout">
+      <strong>Book these now:</strong> Holiday Pops (bso.org only) · Urban Nutcracker, Thu Dec 17 (Boch Center box office) · <i>A Christmas Carol</i> (Emerson Cutler Majestic) · the Tea Party reenactment, Wed Dec 16 (it usually sells out) · the lights trolley (reservations required, non-refundable) · the Gardner&rsquo;s free Thursday tickets (open Tue Dec 15 at 10am) · Boston Ballet (bostonballet.org only; resale is expensive).
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Day</th><th>Daytime</th><th>Evening</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tue Dec 8</b></td><td>⭐ <b>Freedom Trail, downtown, plus the North End:</b> the <b>Old State House</b> (daily 10&ndash;5; joint ticket $18 adults, $10 ages 6&ndash;17) V, then the <b>Paul Revere House</b> (10&ndash;4:15; $6 adults, $1 ages 5&ndash;17) V and Hanover St pastries. End at Faneuil Hall Marketplace for the tree and, at <b>4:30pm</b>, Chabad&rsquo;s free Chanukah celebration ⚠️ (confirm at ChabadDB.org/FaneuilHall). <i>Or</i> the Tea Party Ships (10&ndash;4) and the Aquarium. <b>Closed today:</b> the MFA, the Gardner, the Children&rsquo;s Museum, Faneuil Hall&rsquo;s Great Hall, the USS Constitution and the Bunker Hill Monument (the USS Constitution Museum is open). <a href="https://revolutionaryspaces.org/visit/hours/">Revolutionary Spaces</a></td><td>⭐ <b>Holiday Pops, 7:30pm</b>, Symphony Hall V; buy only from the BSO. The Boston Ballet <i>Nutcracker</i> is also listed tonight ⚠️ (time not posted; buy only at bostonballet.org). Free: <b>Charlestown&rsquo;s Holiday Night Out</b> on Main Street is listed for tonight ⚠️ (no times posted; last year about 5&ndash;8pm; see <a href="#vis-charlestown">Charlestown history</a>). Cheaper: the <b>SoWa Christmas Market</b>, 4&ndash;8pm, $10 cash, 12 and under free, or <b>Snowport</b>, free, until 8. <a href="https://www.bso.org/events/holiday-pops">BSO</a></td></tr>
+        <tr><td><b>Fri Dec 11</b></td><td>⭐ <b>North End and Faneuil Hall:</b> Old North Church (Friday is its surest day ⚠️; bell-chamber tour $15 adults, $10 youth) and the Paul Revere House, then a free ranger talk in Faneuil Hall&rsquo;s <b>Great Hall</b> (11:30 to 3:30 on the half hour; call 617-242-5642 that morning in case it is rented) and the <b>Holiday Market</b> on Quincy Market&rsquo;s second floor (Fri&ndash;Sun through Dec 13). At <b>3:30pm</b> the <b>Historic Holiday Stroll</b> ($20 adults, $10 children) ⚠️ ends at dusk as the lights come on. <i>Or</i> Harvard: the Holiday Fair (12&ndash;7, free) and the Harvard Museum of Natural History (9&ndash;5, $20 adults). For Macie: <i>The Troll that Stole Hanukkah</i> at Puppet Showplace, 4pm, about 40 minutes (aimed at ages 3&ndash;8). <a href="https://www.nps.gov/thingstodo/visit-historic-faneuil-hall.htm">NPS</a></td><td>⭐ <i>A Christmas Carol</i> (Commonwealth Shakespeare), Cutler Majestic, <b>7pm preview</b> V; price not posted, so check Emerson&rsquo;s box office. Also tonight: the touring <b>NUTCRACKER! Magical Christmas Ballet</b>, Wang Theatre, 7pm, one night only (price not found) · the <b>Midwinter Revels</b> preview, 7pm, Sanders Theatre · <b>Finding Nemo</b>, Wheelock Family Theatre, 7:30pm. Free: the <b>Somerville Illuminations</b> map goes live today; SoWa is open until 9 and Snowport until 9. <a href="https://commshakes.org/carol26">commshakes.org</a></td></tr>
+        <tr><td><b>Mon Dec 14</b></td><td>Evening only.</td><td>⭐ <b>The holiday lights trolley</b> (Old Town Trolley from Long Wharf, about 75 minutes, heated; adults from about $38, ages 3&ndash;12 from about $21; check the booking calendar for departure times) <i>or</i> the free <b>lights walk</b>: Frog Pond, the Common tree, the Public Garden, the Comm Ave Mall and Copley (see <a href="#vis-sights">Classic Boston</a>). Add <b>View Boston</b>, 52 floors up, open until 10 (last entry 9pm), about $32&ndash;34. Free: Snowport until 8, with live music on Mondays, or the Somerville Illuminations map close to home. <b>Not tonight:</b> SoWa (closed Mondays); no Pops concert was found. <a href="https://www.trolleytours.com/boston/christmas-holiday-tour">trolleytours.com</a></td></tr>
+        <tr><td><b>Tue Dec 15</b></td><td>⭐ <b>Holiday Pops, 3pm matinee</b> V: the best Pops slot for an 8-year-old, with carols, a sing-along and Santa. Before it, Copley: <b>Trinity Church</b> (10&ndash;4:30, paused 12&ndash;12:45 on Tuesdays; $10 adults, under 14 free) and the <b>Boston Public Library</b> (free; an art and architecture tour is listed for 2pm ⚠️). The Boston Public Market holiday pop-up runs daily 11&ndash;6 from Dec 14. <b>Closed today:</b> the MFA, the Gardner, the Children&rsquo;s Museum, the Great Hall, the USS Constitution and the Bunker Hill Monument. <a href="https://www.bso.org/events/holiday-pops">BSO</a></td><td>SoWa Christmas Market 4&ndash;8pm ($10 cash) · Snowport until 8 · the lights trolley or the lights walk · Holiday Pops 7:30pm. <b>Reminder:</b> free timed tickets for the Gardner&rsquo;s Thursday night (Dec 17) open today at 10am. <a href="https://www.gardnermuseum.org/">Gardner</a></td></tr>
+        <tr><td><b>Wed Dec 16</b></td><td>⭐ <b>Tea Party anniversary day:</b> the <b>Boston Tea Party Ships &amp; Museum</b> (daily 10&ndash;4, last tour at 4; no anniversary specials announced) and the <b>Children&rsquo;s Museum</b> next door (about 9&ndash;4 ⚠️). <i>Or</i> Charlestown: the USS Constitution (10&ndash;4) and its museum (see <a href="#vis-charlestown">Charlestown history</a>). Faneuil Hall&rsquo;s Great Hall is open 11&ndash;4:30. Old South Meeting House is closed all day for the evening&rsquo;s setup. Holiday Pops also has a 3pm matinee. <a href="https://www.bostonteapartyship.com/">bostonteapartyship.com</a></td><td>⭐ <b>Boston Tea Party reenactment, 6:15&ndash;7:15pm</b>, Old South Meeting House, $35&ndash;75; it usually sells out, so buy now. A town-meeting debate, so best for a kid who likes history. <i>Or</i> <i>A Christmas Carol</i>, 7pm, Cutler Majestic · Holiday Pops 7:30pm · SoWa 4&ndash;8pm. <a href="https://www.thebostoncalendar.com/events/boston-tea-party-253rd-anniversary-commemoration">The Boston Calendar</a></td></tr>
+        <tr><td><b>Thu Dec 17</b></td><td>⭐ <b>Charlestown history day:</b> the USS Constitution (10&ndash;4; adults need a physical photo ID), its museum and the Bunker Hill Monument (afternoons, about 1&ndash;4 ⚠️). Details in <a href="#vis-charlestown">Charlestown history</a>. <i>Or</i> the Children&rsquo;s Museum, Old North and the Paul Revere House, or the Holiday Pops 3pm matinee. The Museum of Science may be closed Thursdays this season ⚠️, so check before going. <a href="https://www.bso.org/events/holiday-pops">BSO</a></td><td>⭐ <b>Urban Nutcracker, 7pm</b>, Shubert Theatre: Tchaikovsky meets Ellington, set in Boston, with hip-hop and tap; buy from the Boch Center box office (resale from about $36) V. Also: the <b>Gardner&rsquo;s free Thursday night</b>, 5&ndash;9pm, with timed tickets · the <b>Lantern Parade</b> on the Somerville Community Path, 6&ndash;7:30pm, free · <i>A Christmas Carol</i>, 7pm · Holiday Pops 7:30pm · the Boston Ballet <i>Nutcracker</i> is listed ⚠️. <a href="https://urbannutcracker.com/ticketinfo/">Urban Nutcracker</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <!-- ============ PLAN ============ -->
   <section class="section" id="vis-plan">
@@ -5437,7 +5497,7 @@ html{scroll-padding-top:118px;}
       <div class="card">
         <div class="where">📍 Charlestown Navy Yard · walk</div>
         <h4>⭐ USS Constitution + Museum</h4>
-        <p>Board &ldquo;Old Ironsides&rdquo; with the Navy crew (free, Wed&ndash;Sun 10am&ndash;6pm, first come), then the museum next door, where kids build ships in the LEGO Brickyard. Museum is pay-what-you-can: $15 standard, free to $10 reduced. Closed Christmas and New Year&rsquo;s Day.</p>
+        <p>Board &ldquo;Old Ironsides&rdquo; with the Navy crew (free, Wed&ndash;Sun 10am&ndash;4pm in winter, first come; adults need a physical photo ID), then the museum next door, where kids build ships in the LEGO Brickyard. Museum is pay-what-you-can: $15 standard, free to $10 reduced. Closed Christmas and New Year&rsquo;s Day.</p>
         <div class="meta"><span class="tag free">Free&ndash;$15</span><span class="tag season">👧</span></div>
         <p class="small"><a href="https://ussconstitutionmuseum.org/hours-admission/">ussconstitutionmuseum.org</a> · <a href="https://www.navy.mil/USS-Constitution/Hours-Visitor-Info/?Page=2">navy.mil</a></p>
       </div>
@@ -5639,7 +5699,7 @@ html{scroll-padding-top:118px;}
       <div class="card">
         <div class="where">📍 Monument Square, Charlestown · Community College (Orange)</div>
         <h4>Bunker Hill Monument</h4>
-        <p>294 steps up a narrow spiral to a view over the harbor; free, first come, first served. In the off-season the Park Service opens it in the afternoons, probably Wed&ndash;Sun ⚠️, so call 617-438-4034 or check nps.gov/bost before going. Pairs with the USS Constitution in <a href="#vis-kids">Best for Age 8</a>.</p>
+        <p>294 steps up a narrow spiral to a view over the harbor; free, first come, first served. In the off-season the Park Service opens it in the afternoons, probably Wed&ndash;Sun ⚠️, so call 617-438-4034 or check nps.gov/bost before going. The full Charlestown day is in <a href="#vis-charlestown">Charlestown History</a>.</p>
         <div class="meta"><span class="tag free">Free</span><span class="tag season">👧</span></div>
         <p class="small"><a href="https://www.nps.gov/bost/planyourvisit/hours.htm">nps.gov/bost</a></p>
       </div>
@@ -5669,6 +5729,94 @@ html{scroll-padding-top:118px;}
         <tr><td><b>Sat Dec 19, 7pm</b> ⚠️</td><td><i>A Christmas Carol</i> at the Omni Parker House</td><td>Staged in the historic Press Room of the hotel where Dickens stayed; 90 minutes. Price not found, so check the Eventbrite listing, which sells the tickets. Also Sun Dec 20 at 2pm and 5:30pm, after the visit. <a href="https://www.eventbrite.com/e/2000906290578/">Eventbrite</a></td></tr>
       </tbody>
     </table></div>
+  </section>
+
+  <!-- ============ CHARLESTOWN ============ -->
+  <section class="section" id="vis-charlestown">
+    <p class="kicker">Where Boston began · checked for the winter schedule</p>
+    <h2><span class="ic">⚓</span> Charlestown history</h2>
+    <p class="lede">Charlestown was settled in 1629, a year before Boston, and the British burned it during the Battle of Bunker Hill in 1775. About a square mile holds the oldest commissioned warship still afloat, the Navy Yard that built and repaired ships from 1800 to 1974, and the hill where the battle was fought. <b>Go Wednesday to Sunday:</b> in winter the ship, the monument and the Bunker Hill Museum are closed on Mondays and Tuesdays.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Site</th><th>Tue Dec 8</th><th>Fri Dec 11</th><th>Tue Dec 15</th><th>Wed Dec 16</th><th>Thu Dec 17</th></tr></thead>
+      <tbody>
+        <tr><td><b>USS Constitution</b> · free, 10&ndash;4 V</td><td>Closed</td><td>Open</td><td>Closed</td><td>Open</td><td>Open</td></tr>
+        <tr><td><b>USS Constitution Museum</b> · about 10&ndash;5 ⚠️</td><td>Open</td><td>Open</td><td>Open</td><td>Open</td><td>Open</td></tr>
+        <tr><td><b>Bunker Hill Monument + Museum</b> · free, afternoons ⚠️</td><td>Closed</td><td>Open</td><td>Closed</td><td>Open</td><td>Open</td></tr>
+        <tr><td><b>Navy Yard grounds, Dry Dock 1, Harborwalk, Freedom Trail</b> · free</td><td>Open</td><td>Open</td><td>Open</td><td>Open</td><td>Open</td></tr>
+        <tr><td><b>Phipps Street Burying Ground</b> · free</td><td colspan="5">Locked; opened on request with 24 hours&rsquo; notice (617-635-7361)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip">
+      <strong>The full day (Fri Dec 11, Wed Dec 16 or Thu Dec 17):</strong> the F4 ferry from Long Wharf around 10am &rarr; the ship first, before any line &rarr; the museum next door &rarr; lunch at the Warren Tavern &rarr; the monument climb by about 1:30 &rarr; the Bunker Hill Museum across the street &rarr; downhill to Community College (Orange Line) or bus 93. <strong>On a Tuesday:</strong> the ship and the monument are closed, so do the Constitution Museum, the Navy Yard walk and the Freedom Trail outdoors; on Tue Dec 8, stay on for the Holiday Night Out.
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="where">📍 Pier 1, Charlestown Navy Yard · F4 ferry or Community College (Orange)</div>
+        <h4>⭐ USS Constitution</h4>
+        <p>Launched in Boston in 1797, &ldquo;Old Ironsides&rdquo; is the oldest commissioned warship still afloat; she got the nickname in the War of 1812, when British shot seemed to bounce off her oak hull. Active-duty sailors in 1812-style uniforms take visitors over the top deck and down steep ladders to the gun deck. <b>Winter: Wed&ndash;Sun 10&ndash;4, closed Mon&ndash;Tue</b> V. Free, no reservations; arrive by about 3:15. Everyone 18 and over needs a <b>physical</b> photo ID (phone IDs are not accepted), and screening is airport-style, so pack light. She can close for weather or Navy duties, so check navy.mil that morning.</p>
+        <div class="meta"><span class="tag free">Free</span><span class="tag season">👧</span></div>
+        <p class="small"><a href="https://www.navy.mil/USS-Constitution/Hours-Visitor-Info/">navy.mil</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 Building 22, next to the ship</div>
+        <h4>USS Constitution Museum</h4>
+        <p>Hands-on exhibits on how the ship was built and how an 1812 sailor lived, indoors and warm. It is the best Charlestown history stop on a <b>Tuesday</b>, when the ship is closed. Open daily; winter hours are probably 10&ndash;5 ⚠️ (the museum&rsquo;s own pages disagree, so call 617-426-1812). Pay what you can: $25, $15 standard, or free to $10; free for up to 9 people on the BPL pass (see <a href="#vis-tix">Free &amp; Cheap Tickets</a>). Closed Christmas Day; closes at 2pm on Dec 24.</p>
+        <div class="meta"><span class="tag cheap">Pay what you can</span><span class="tag season">👧</span></div>
+        <p class="small"><a href="https://ussconstitutionmuseum.org/visit/plan">ussconstitutionmuseum.org</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 Charlestown Navy Yard · grounds open 24 hours</div>
+        <h4>The Navy Yard walk</h4>
+        <p>For 174 years the yard built, repaired and supplied Navy ships, with tens of thousands of workers at its World War II peak. Free and outdoors: <b>Dry Dock 1</b> (1833), one of the country&rsquo;s first dry docks, which the Constitution was the first ship to enter; the gray WWII destroyer <b>USS Cassin Young</b>, closed for the season but in plain view from the pier; and the long granite <b>Ropewalk</b>, where the Navy&rsquo;s rope was made (outside only). The Park Service <b>Visitor Center</b> by the pier has exhibits and a short film; its standard hours are Tue&ndash;Sun 10&ndash;5, but they change by season ⚠️, so call 617-242-5601. The Harborwalk is windy in December: bring hats.</p>
+        <div class="meta"><span class="tag free">Free</span><span class="tag season">👧</span></div>
+        <p class="small"><a href="https://www.nps.gov/bost/planyourvisit/cny.htm">nps.gov/bost</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 Monument Square · 10&ndash;15 minutes uphill from the Navy Yard</div>
+        <h4>⭐ Bunker Hill Monument + Museum</h4>
+        <p>The battle of June 17, 1775 was fought mostly here, on Breed&rsquo;s Hill: the British took the hill but lost so many men that it counted as a moral win for the colonists, and the patriot leader Dr. Joseph Warren was killed. The 221-foot granite obelisk has <b>294 steps</b> in a narrow spiral with no elevator, and only a small group goes up at a time, so expect short waits. <b>Winter: Wed&ndash;Sun afternoons, closed Mon&ndash;Tue.</b> Most listings say 1&ndash;4pm with the last climb at 3:30 ⚠️, and one shows longer hours, so 1 to 3:30 works under either. The free museum across the street (43 Monument Sq) covers the battle. The climb shuts for ice or high wind: call 617-242-5601.</p>
+        <div class="meta"><span class="tag free">Free</span><span class="tag season">👧</span></div>
+        <p class="small"><a href="https://www.nps.gov/bost/planyourvisit/bhm.htm">nps.gov/bost</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 North End &rarr; Charlestown Bridge &rarr; City Square</div>
+        <h4>The Freedom Trail&rsquo;s Charlestown leg</h4>
+        <p>Follow the red line from Copp&rsquo;s Hill in the North End over the Charlestown Bridge (cold and windy in December) to <b>City Square</b>, where a small park marks the site of the 1629 Great House, Governor John Winthrop&rsquo;s first headquarters before the colonists moved across the river to Boston. Turn right for the Navy Yard, then climb past the <b>Training Field</b>, the town&rsquo;s old militia ground, and the brick townhouses of <b>Monument Square</b> to the monument, where the trail ends. About a mile to the ship and another half mile uphill; with an 8-year-old, walk out and ride the F4 ferry back.</p>
+        <div class="meta"><span class="tag free">Free</span></div>
+        <p class="small"><a href="https://thefreedomtrail.org/visit">thefreedomtrail.org</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 Phipps St, off Main St · Community College (Orange)</div>
+        <h4>Phipps Street Burying Ground</h4>
+        <p>Charlestown&rsquo;s original burying ground, from about 1630, with early slate stones carved with winged skulls and cherubs, and a granite obelisk put up in 1828 for <b>John Harvard</b>, the Charlestown minister whose bequest gave Harvard College its name. It is kept locked: the city opens it on request with 24 hours&rsquo; notice, never on a Sunday (Cemetery Division, 617-635-7361). Otherwise, look through the fence.</p>
+        <div class="meta"><span class="tag free">Free</span></div>
+        <p class="small"><a href="https://www.boston.gov/departments/parks-and-recreation/historic-burying-grounds-initiative">boston.gov</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 2 Pleasant St at Main St · 617-241-8142</div>
+        <h4>Lunch at the Warren Tavern</h4>
+        <p>Built about 1780, one of the first buildings put up after the British burned the town, and named for Dr. Joseph Warren; Paul Revere&rsquo;s Masonic lodge met here. It is a tavern, a bar that serves food: a weekday lunch with Macie is normal (highchairs, families welcome), while evenings are a bar crowd. Vegetarian: a few options, so ask; the chowder is not vegetarian. Opens 11am daily.</p>
+        <div class="meta"><span class="tag mod">$$</span></div>
+        <p class="small"><a href="https://warrentavern.com">warrentavern.com</a></p>
+      </div>
+      <div class="card">
+        <div class="where">📍 Long Wharf (Aquarium, Blue Line) &harr; the Navy Yard</div>
+        <h4>The F4 ferry</h4>
+        <p>The cheapest harbor cruise in Boston: about 10 minutes across, <b>$2.40</b> one way ($1.10 reduced), the same as the subway, per the state&rsquo;s July 2026 announcement V. Weekday boats run about every 30 minutes midday and until about 8pm. Winter weather can cancel sailings, so check the MBTA site that morning.</p>
+        <div class="meta"><span class="tag cheap">$2.40</span><span class="tag transit">T</span><span class="tag season">👧</span></div>
+        <p class="small"><a href="https://www.mbta.com/schedules/Boat-F4">mbta.com</a> · <a href="https://www.mass.gov/news/governor-healey-celebrates-new-mbta-harbor-loop-ferry-service">mass.gov</a></p>
+      </div>
+      <div class="card" data-until="2026-12-08">
+        <div class="where">📍 Main St and City Square · Tue Dec 8</div>
+        <h4>Charlestown&rsquo;s Holiday Night Out</h4>
+        <p>Listed for Tue Dec 8 on The Boston Calendar, free ⚠️: Main Street shops and restaurants open their doors with holiday specials. No 2026 times are posted; last year it ran about 5&ndash;8pm and had a rain date, so check the Charlestown Business Association page before going. Pair it with the Constitution Museum, which is open on Tuesdays.</p>
+        <div class="meta"><span class="tag free">Free</span></div>
+        <p class="small"><a href="https://www.thebostoncalendar.com/events/charlestown-s-holiday-night-out">The Boston Calendar</a> · <a href="https://visitcharlestown.com/cba-events/holiday-night-out">visitcharlestown.com</a></p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>No guided Charlestown tour runs this month:</strong> Boston By Foot&rsquo;s Charlestown walk is private booking only in winter, and the Freedom Trail Foundation&rsquo;s year-round tours cover downtown and the North End, so the Charlestown leg is self-guided. The Park Service&rsquo;s Saturday ranger programs end in the fall; ask at the Bunker Hill Museum desk whether a short talk is on. <b>Winter Fest at Hood Park</b> (a castle, Santa and craft vendors) ran Fri&ndash;Sun in early December last year for about $5; no 2026 dates were found ⚠️.
+    </div>
   </section>
 
   <section class="section" id="vis-tix">
@@ -5752,7 +5900,7 @@ html{scroll-padding-top:118px;}
 
  <!-- JULY -->
  <section class="section" id="mon-m-jul">
-  <p class="kicker">Now · verified</p>
+  <p class="kicker">Verified</p>
   <h2>☀️ July 2026</h2>
   <div class="card">
    <h4>🔁 Every week in July</h4>
@@ -6257,6 +6405,7 @@ html{scroll-padding-top:118px;}
   ['2026-12-04','2026-12-20','✨','Black Nativity, Emerson Paramount Center ⚠️','The 56th year of Langston Hughes&rsquo; gospel Nativity; tickets from about $35 on one listing.','#vis-sights'],
   ['2026-12-03','2026-12-23','🎭','A Christmas Carol, North Shore Music Theatre','Beverly, lavish in-the-round staging; not on the T. Check nsmt.org for face-value tickets.','#vis-sights'],
   ['2026-11-14','2026-12-13','🐠','Finding Nemo, Wheelock Family Theatre','60-minute family musical, closing Sun Dec 13. Check prices online.','#vis-sights'],
+  ['2026-12-08','2026-12-08','🎄','Charlestown&rsquo;s Holiday Night Out ⚠️','Main St shops and restaurants with holiday specials; listed free; no 2026 times posted (last year about 5&ndash;8pm).','#vis-charlestown'],
   ['2026-12-08','2026-12-08','🕎','Chanukah celebration, Faneuil Hall Marketplace ⚠️','Tue 4:30pm with Chabad of Downtown Boston (MeetBoston listing; confirm details). Free.','#vis-sights'],
   ['2026-12-10','2026-12-17','🌺','Gardner Museum free Thursday nights','Thu Dec 10 and 17, 5&ndash;9pm, free for everyone with a timed ticket booked ahead; under 18 always free.','#vis-sights','4'],
   ['2026-12-12','2026-12-12','🎅','Santa Speedo Run, Government Center ⚠️','Sat 11&ndash;2: runners in Santa hats and swimsuits loop downtown for the Animal Rescue League. Free to watch.','#vis-sights'],
@@ -6363,6 +6512,241 @@ html{scroll-padding-top:118px;}
   document.querySelectorAll('#now-weekly [data-dow]').forEach(function(c){ c.classList.toggle('now-day', (+c.getAttribute('data-dow'))===dow); });
  }
  try{ renderNow(); }catch(e){}
+
+ // ===== Current first: everything below reads the viewer's own date when the page opens =====
+ // Past table rows fold away under a button, the current month and season lead, off-season sections
+ // and tabs move to the end, and the home page opens with the next 7 days.
+ var CF_MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+ var CF_MRE=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|tember|t|ober|ember)?\.?(?![A-Za-z])/;
+ var TABSEASON={xmas:'11-12',vis:'12-1',bea:'6-9'};   // seasonal tabs: months they lead the list (others are year-round)
+ function cfToday(){ var t=new Date(); t.setHours(0,0,0,0); return t; }
+ function cfMonths(spec){ var p=String(spec).split('-'), a=+p[0]-1, b=+(p[1]||p[0])-1, out=[], i=a, n=0;
+  while(n<12){ out.push(i); if(i===b) break; i=(i+1)%12; n++; } return out; }
+ function cfLabel(ms){ return NMON[ms[0]]+(ms.length>1?'\u2013'+NMON[ms[ms.length-1]]:''); }
+ // "Fri-Sat Dec 4-5", "Jul 22 & 29", "Fri Dec 11 -> Jan", "Sat May 9, 2026" -> [{m,d,y}, ...] or null
+ function cfSpan(txt){
+  txt=String(txt).replace(/\d{1,2}(:\d\d)?\s*[\u2013\u2014-]\s*\d{1,2}(:\d\d)?\s*(am|pm|a\.m\.|p\.m\.)/gi,' ')
+   .replace(/\d{1,2}(:\d\d)?\s*(am|pm|a\.m\.|p\.m\.)/gi,' ').replace(/\d{1,2}:\d\d/g,' ');
+  var re=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|tember|t|ober|ember)?\.?(?![A-Za-z])|(\d+)(?:st|nd|rd|th)?|([\u2013\u2014\u2192&,-]|\band\b|\bto\b|\bthrough\b|\bthru\b)/g;
+  var out=[], m, lastM=null, sep=null, afterMonth=false;
+  while((m=re.exec(txt))){
+   if(m[1]){ out.push({m:CF_MON[m[1]],d:null,y:null,p:sep}); lastM=CF_MON[m[1]]; sep=null; afterMonth=true; continue; }
+   if(m[2]){
+    var n=+m[2];
+    if(n>=1900&&n<2100){ if(out.length) out[out.length-1].y=n; afterMonth=false; continue; }
+    if(afterMonth&&n>=1&&n<=31){ out[out.length-1].d=n; afterMonth=false; continue; }
+    if(lastM!==null&&sep&&n>=1&&n<=31){ out.push({m:lastM,d:n,y:null,p:sep}); sep=null; continue; }
+    afterMonth=false; continue;
+   }
+   var s=m[3]; sep=(s===','?'c':((s==='&'||s==='and')?'l':'r')); afterMonth=false;
+  }
+  return out.length?out:null;
+ }
+ // ctx {y,m}: the month section a row sits in; without it, the year that keeps the date within 4 months back / 8 ahead
+ function cfResolve(sp,ctx){
+  var t=cfToday(), a=sp[0], b=sp[sp.length-1];
+  function guess(o){
+   if(o.y) return o.y;
+   if(ctx){ var y=ctx.y, d=o.m-ctx.m; if(d<-6) y++; else if(d>6) y--; return y; }
+   var yy=t.getFullYear(), dt=new Date(yy,o.m,o.d||1);
+   if(dt<new Date(yy,t.getMonth()-4,t.getDate())) yy++;
+   else if(dt>=new Date(yy,t.getMonth()+8,t.getDate())) yy--;
+   return yy;
+  }
+  var ya=a.y||(b.y?(a.m>b.m?b.y-1:b.y):guess(a)), yb=b.y||(b===a?ya:(b.m<a.m?ya+1:ya));
+  var s=new Date(ya,a.m,a.d||1), e=b.d?new Date(yb,b.m,b.d):new Date(yb,b.m+1,0);
+  if(e<s) e=s;
+  // "&" and commas start a new stretch ("Sat Dec 5, 12 & 19", "Dec 11-13 & 18-20"); dashes extend one
+  var segs=[], y=ya, pm=a.m;
+  sp.forEach(function(o,i){ if(o.y) y=o.y; else if(o.m<pm) y++; pm=o.m; var yy=y, d1=new Date(yy,o.m,o.d||1), d2=o.d?d1:new Date(yy,o.m+1,0);
+   if(i===0||o.p==='l'||o.p==='c') segs.push({s:d1,e:d2}); else if(d2>segs[segs.length-1].e) segs[segs.length-1].e=d2; });
+  return {s:s,e:e,segs:segs};
+ }
+ function cfTables(){
+  var t=cfToday();
+  document.querySelectorAll('section.guidesec table').forEach(function(tb){
+   var body=tb.tBodies[0]; if(!body||tb.getAttribute('data-cf')) return;
+   tb.setAttribute('data-cf','1');
+   var rows=Array.prototype.slice.call(body.rows); if(!rows.length) return;
+   var ctx=null, msec=tb.closest('section[id^="mon-m-"]');
+   if(msec){ var h=msec.querySelector('h2'), mm=h&&h.textContent.match(CF_MRE), yy=h&&h.textContent.match(/20\d\d/); if(mm&&yy) ctx={m:CF_MON[mm[1]],y:+yy[0]}; }
+   var info=rows.map(function(r){ var c=r.cells[0]; if(!c) return null; var sp=cfSpan(c.textContent); return sp?cfResolve(sp,ctx):null; });
+   var dated=info.filter(Boolean).length; if(!dated) return;
+   // an annual planner (every row is just a month name): rotate so this month leads
+   var bare=rows.every(function(r,i){ return info[i] && /^\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s*$/.test(r.cells[0].textContent); });
+   if(bare){
+    var k=-1; rows.forEach(function(r,i){ if(info[i].s.getMonth()===t.getMonth()) k=i; });
+    if(k>0) rows.slice(k).concat(rows.slice(0,k)).forEach(function(r){ body.appendChild(r); });
+    if(k>=0) rows[k].classList.add('nowrow');
+    return;
+   }
+   var past=[];
+   rows.forEach(function(r,i){
+    var x=info[i]; if(!x) return;
+    if(x.e<t){ r.classList.add('pastrow'); past.push(r); }
+    else if(x.s<=t){ var c=r.cells[0]; if(!c.querySelector('.nowtag')){ var sp=document.createElement('span'); sp.className='nowtag';
+     var cur=x.segs.filter(function(g){ return g.s<=t&&g.e>=t; })[0], nx=x.segs.filter(function(g){ return g.s>t; })[0];
+     var lab=cur?((cur.s.getTime()===cur.e.getTime())?'today':'on now'):(nx?'next: '+NMON[nx.s.getMonth()]+' '+nx.s.getDate():'on now');
+     sp.textContent=lab; c.appendChild(sp); } }
+   });
+   if(!past.length) return;
+   past.forEach(function(r){ body.appendChild(r); });
+   var cols=0, hr=(tb.tHead&&tb.tHead.rows[0])||rows[0];
+   Array.prototype.forEach.call(hr.cells,function(c){ cols+=c.colSpan||1; });
+   var tr=document.createElement('tr'); tr.className='pasttoggle';
+   var td=document.createElement('td'); td.colSpan=cols;
+   var btn=document.createElement('button'); btn.type='button'; btn.className='pastbtn';
+   var all=(past.length===rows.length);
+   function lab(){ var open=tb.classList.contains('showpast');
+    btn.textContent=open?'Hide the past dates':(all?'All '+past.length+' dates here have passed: show them':'Show '+past.length+' past date'+(past.length>1?'s':''));
+    btn.setAttribute('aria-expanded',open?'true':'false'); }
+   btn.addEventListener('click',function(){ tb.classList.toggle('showpast'); lab(); });
+   lab(); td.appendChild(btn); tr.appendChild(td); body.insertBefore(tr,past[0]);
+  });
+ }
+ // Calendar tab: this month first, then the months ahead; months already gone drop below a note
+ function cfMonthSections(){
+  var mon=document.getElementById('mon'); if(!mon) return;
+  var t=cfToday(), cur=t.getFullYear()*12+t.getMonth();
+  var secs=Array.prototype.slice.call(mon.querySelectorAll('section[id^="mon-m-"]')); if(!secs.length) return;
+  var key=secs.map(function(s){ var h=s.querySelector('h2'), tx=h?h.textContent:'', mm=tx.match(CF_MRE), yy=tx.match(/20\d\d/); return (mm&&yy)?(+yy[0])*12+CF_MON[mm[1]]:null; });
+  if(key.some(function(v){ return v===null; })) return;
+  var parent=secs[0].parentNode, anchor=secs[secs.length-1].nextSibling, now=[], fut=[], pst=[];
+  secs.forEach(function(s,i){ (key[i]===cur?now:(key[i]>cur?fut:pst)).push(s); });
+  now.concat(fut).forEach(function(s){ parent.insertBefore(s,anchor); });
+  if(pst.length){
+   var hd=document.createElement('div'); hd.className='callout pasthead';
+   hd.innerHTML='<strong>Already past:</strong> the months below have gone by. They stay for reference and for planning next year.';
+   parent.insertBefore(hd,anchor);
+   pst.forEach(function(s){ s.classList.add('pastmonth'); parent.insertBefore(s,anchor); });
+  }
+  now.forEach(function(s){ s.classList.add('nowmonth'); });
+  var toc=mon.querySelector('.toc');
+  if(toc) now.concat(fut,pst).forEach(function(s){ var a=cfLink(toc,s.id); if(!a) return;
+   if(pst.indexOf(s)>=0) a.classList.add('pastlink'); if(now.indexOf(s)>=0) a.classList.add('nowlink'); toc.appendChild(a); });
+ }
+ function cfLink(box,id){ var r=null; Array.prototype.forEach.call(box.querySelectorAll('a'),function(a){ if(!r&&a.getAttribute('href')==='#'+id) r=a; }); return r; }
+ function cfKids(g){ return Array.prototype.filter.call(g.children,function(c){ return c.classList.contains('mcard')||c.classList.contains('card'); }); }
+ // month-card grids (the home calendar, the festivals list): rotate so this month leads
+ function cfMonthGrids(){
+  var cm=cfToday().getMonth();
+  document.querySelectorAll('section.guidesec .grid, section.guidesec .calgrid').forEach(function(g){
+   var kids=cfKids(g);
+   var mk=kids.filter(function(c){ var h=c.querySelector('h4'); return h&&/^\W*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(\s*[\u2013-]\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)?\s*$/.test(h.textContent.trim()); });
+   if(mk.length<6) return;
+   var k=-1;
+   mk.forEach(function(c,i){ if(k>=0) return; var sp=cfSpan(c.querySelector('h4').textContent); if(!sp) return;
+    var a=sp[0].m, b=sp[sp.length-1].m; if(a<=b?(cm>=a&&cm<=b):(cm>=a||cm<=b)) k=i; });
+   if(k<0) return;
+   mk.slice(k).concat(mk.slice(0,k)).forEach(function(c){ g.appendChild(c); });
+   kids.filter(function(c){ return mk.indexOf(c)<0; }).forEach(function(c){ g.appendChild(c); });
+   mk[k].classList.add('now');
+  });
+ }
+ // season cards and season-headed blocks: the current season leads
+ var CF_SEASON={Winter:[11,0,1],Spring:[2,3,4],Summer:[5,6,7],Fall:[8,9,10],Autumn:[8,9,10]};
+ var CF_SRE=/^\W*(Winter|Spring|Summer|Fall|Autumn)\W*$/;
+ function cfSeasonNow(txt){ var m=String(txt).trim().match(CF_SRE); return !!(m&&CF_SEASON[m[1]].indexOf(cfToday().getMonth())>=0); }
+ function cfSeasons(){
+  document.querySelectorAll('section.guidesec .grid, section.guidesec .calgrid').forEach(function(g){
+   var kids=cfKids(g), sk=kids.filter(function(c){ var h=c.querySelector('h4'); return h&&CF_SRE.test(h.textContent.trim()); });
+   if(sk.length<3) return;
+   var k=-1; sk.forEach(function(c,i){ if(k<0&&cfSeasonNow(c.querySelector('h4').textContent)) k=i; });
+   if(k<0) return;
+   sk.slice(k).concat(sk.slice(0,k)).forEach(function(c){ g.appendChild(c); });
+   kids.filter(function(c){ return sk.indexOf(c)<0; }).forEach(function(c){ g.appendChild(c); });
+   sk[k].classList.add('nowseason');
+  });
+  document.querySelectorAll('section.guidesec section.section').forEach(function(sec){
+   var hs=Array.prototype.filter.call(sec.children,function(c){ return c.tagName==='H3'&&CF_SRE.test(c.textContent.trim()); });
+   if(hs.length<3) return;
+   var blocks=hs.map(function(h){ var b=[h], n=h.nextElementSibling;
+    while(n&&hs.indexOf(n)<0&&!n.classList.contains('callout')&&n.tagName!=='SECTION'){ b.push(n); n=n.nextElementSibling; } return b; });
+   var k=-1; hs.forEach(function(h,i){ if(k<0&&cfSeasonNow(h.textContent)) k=i; });
+   if(k<0) return;
+   hs[k].classList.add('nowseason');
+   if(k===0) return;
+   var last=blocks[blocks.length-1], anchor=last[last.length-1].nextSibling;
+   blocks.slice(k).concat(blocks.slice(0,k)).forEach(function(b){ b.forEach(function(el){ sec.insertBefore(el,anchor); }); });
+  });
+ }
+ // sections tagged data-months="5-9": out of season they move to the end of their guide
+ function cfOffSeason(){
+  var cm=cfToday().getMonth();
+  document.querySelectorAll('section.guidesec section.section[data-months]').forEach(function(sec){
+   var ms=cfMonths(sec.getAttribute('data-months')); if(ms.indexOf(cm)>=0) return;
+   var g=sec.closest('section.guidesec'); if(!g||sec.parentNode!==g) return;
+   sec.classList.add('offseason');
+   var note=document.createElement('p'); note.className='offnote';
+   note.textContent='Out of season now · best '+cfLabel(ms)+', so it sits at the end of this guide';
+   sec.insertBefore(note,sec.firstChild);
+   var prev=sec.previousElementSibling; if(prev&&prev.tagName==='HR') g.removeChild(prev);
+   var back=null; Array.prototype.forEach.call(g.children,function(c){ if(c.classList.contains('backtop')) back=c; });
+   var hr=document.createElement('hr'); hr.className='divider';
+   g.insertBefore(hr,back); g.insertBefore(sec,back);
+   var toc=g.querySelector('.toc'), a=toc&&cfLink(toc,sec.id);
+   if(a){ a.classList.add('pastlink'); toc.appendChild(a); }
+  });
+ }
+ // one-off cards: data-until="YYYY-MM-DD", or a dated heading with a year ("Sat May 9, 2026")
+ function cfCards(){
+  var t=cfToday();
+  document.querySelectorAll('section.guidesec .card').forEach(function(c){
+   var end=null, u=c.getAttribute('data-until');
+   if(u){ end=nowD(u); }
+   else { var h=c.querySelector('h4'); if(!h||!/\b20\d\d\b/.test(h.textContent)||!CF_MRE.test(h.textContent)) return;
+    var sp=cfSpan(h.textContent); if(!sp||sp[0].d===null) return; end=cfResolve(sp,null).e; }
+   if(!end||end>=t) return;
+   c.classList.add('pastcard');
+   var h4=c.querySelector('h4'); if(h4&&!h4.querySelector('.pasttag')){ var s=document.createElement('span'); s.className='pasttag'; s.textContent='past'; h4.appendChild(s); }
+   var g=c.parentNode; if(g&&(g.classList.contains('grid')||g.classList.contains('calgrid'))) g.appendChild(c);
+  });
+ }
+ // home chooser + nav bar: in-season tabs right after This Week, off-season tabs at the end
+ function cfTabs(){
+  var cm=cfToday().getMonth(), inS=[], offS=[];
+  Object.keys(TABSEASON).forEach(function(id){ (cfMonths(TABSEASON[id]).indexOf(cm)>=0?inS:offS).push(id); });
+  function reorder(box){
+   if(!box) return;
+   var after=cfLink(box,'now');
+   inS.forEach(function(id){ var a=cfLink(box,id); if(!a||!after) return; box.insertBefore(a,after.nextSibling); after=a; a.classList.add('inseason'); });
+   offS.forEach(function(id){ var a=cfLink(box,id); if(!a) return; a.classList.add('offseason'); box.appendChild(a); });
+  }
+  reorder(document.querySelector('.pickgrid'));
+  document.querySelectorAll('.navlinks').forEach(reorder);
+  document.querySelectorAll('.pickgrid a.pick').forEach(function(a){
+   var id=a.getAttribute('href').slice(1), ar=a.querySelector('.parrow'); if(!TABSEASON[id]||!ar) return;
+   ar.textContent=a.classList.contains('inseason')?'In season now \u2192':'Best '+cfLabel(cfMonths(TABSEASON[id]))+' \u2192';
+  });
+  return inS;
+ }
+ // home: the next 7 days, then shortcuts to whatever is in season
+ function cfHome(inS){
+  var box=document.getElementById('rightnow'); if(!box) return;
+  var t=cfToday(), end=new Date(t); end.setDate(t.getDate()+7);
+  var live=EVENTS.filter(function(e){ return !/^CANCELLED/i.test(e[3])&&nowD(e[1])>=t&&nowD(e[0])<=end; })
+   .sort(function(a,b){ return nowD(a[0])-nowD(b[0]); });
+  var soon=live.filter(function(e){ return nowD(e[0])>t; }), on=live.filter(function(e){ return nowD(e[0])<=t; });
+  var today=on.filter(function(e){ return nowD(e[0]).getTime()===t.getTime(); });
+  var list=today.concat(soon).slice(0,7); if(list.length<7) list=list.concat(on.filter(function(e){ return today.indexOf(e)<0; }).slice(0,7-list.length));
+  list.sort(function(a,b){ return Math.max(nowD(a[0]),t)-Math.max(nowD(b[0]),t); });
+  function when(e){ var a=nowD(e[0]); if(a<t) return 'on now'; if(a.getTime()===t.getTime()) return 'today'; return NDOW[a.getDay()].slice(0,3)+' '+NMON[a.getMonth()]+' '+a.getDate(); }
+  var html=list.length?'<ul>'+list.map(function(e){ return '<li><span class="rnwhen">'+when(e)+'</span> '+e[2]+' <a href="'+e[5]+'">'+e[3]+'</a></li>'; }).join('')+'</ul>'
+   :'<p class="small">Nothing dated in the built-in list for this week.</p>';
+  var chips=['<a href="#now">Everything this week &rarr;</a>'];
+  (inS||[]).forEach(function(id){ var nav=document.querySelector('.navlinks'), n=nav&&cfLink(nav,id); if(n) chips.push('<a href="'+'#'+id+'">'+n.textContent+'</a>'); });
+  var ms=document.querySelector('#mon section.nowmonth');
+  if(ms) chips.push('<a href="'+'#'+ms.id+'">This month in the Calendar</a>');
+  box.innerHTML=html+'<div class="rnchips">'+chips.join('')+'</div>';
+ }
+ try{ cfTables(); }catch(e){}
+ try{ cfMonthSections(); }catch(e){}
+ try{ cfMonthGrids(); }catch(e){}
+ try{ cfSeasons(); }catch(e){}
+ try{ cfOffSeason(); }catch(e){}
+ try{ cfCards(); }catch(e){}
+ var cfIn=[]; try{ cfIn=cfTabs(); }catch(e){}
+ try{ cfHome(cfIn); }catch(e){}
 
  // ===== Decide for me =====
  // [emoji,title,where,why,link,env,dur,tod,cost,flags,season,level]
